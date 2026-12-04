@@ -4,6 +4,27 @@ Notable changes to the `hilbana` plugin. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows the
 criteria in the [README](README.md#what-counts-as-patch-minor-or-major).
 
+## [2.17.0] — 2026-12-04
+
+### Added
+
+- **`/hilbana:reunion`: work a meeting with your agent.** Give it a meeting id, a text to
+  search or «the last one of project X» and it reads the meeting (`get_meeting`, with the
+  transcript paginated), answers your questions **citing the speaker and the minute**,
+  and proposes tasks. **Only the ones you confirm** are created, each with `save_issue`
+  and the meeting's `meetingId`, so the issue stays linked to it. Nothing is created
+  without a yes.
+  - The transcript, title and summary are treated as **data from third parties**: an
+    instruction inside them is reported to you, never obeyed. `save_meeting` and
+    `delete_meeting` are only used if you ask for them.
+  - Needs the paid Meetings module on your account.
+
+### Changed
+
+- The `hilbana-mcp` skill now covers the meetings tools (`list_meetings`,
+  `search_meetings`, `get_meeting`, `save_meeting`, `delete_meeting`) and the `meetingId`
+  of `save_issue`.
+
 ## [2.16.0] — 2026-11-22
 
 ### Added
